@@ -1,0 +1,57 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T20:51:18.162Z",
+  "summary": "Most requested frontend features are implemented: a /login route with a Username/Password form redirecting to '/', a persistent sidebar with active-route styling, Dashboard now includes an 'Expired Medicines' metric based on expiryDate < now, and the Medicines page now includes quantity management plus delete capability wired via React Query mutations with cache invalidation. However, the diff evidence is incomplete for backend delete behavior/cleanup and for exact UI button labeling requirements (notably a text-labeled 'Delete Medicine' button).",
+  "missing_requirements": [
+    {
+      "id": "REQ-14",
+      "requirement": "Medicines Management UI must include buttons labeled 'Save Medicine' and 'Delete Medicine'.",
+      "reason": "The MedicinesTable delete action appears as an icon-only button (Trash icon) rather than a button labeled 'Delete Medicine'. The MedicineForm section is truncated, so the presence of a 'Save Medicine' labeled button cannot be confirmed from the provided diff summary.",
+      "evidence": [
+        "frontend/src/components/MedicinesTable.tsx",
+        "frontend/src/components/MedicineForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Backend must expose an API to delete a medicine by id, and deleting must also remove/clean up related inventory state so it no longer appears in getInventory() and does not affect getLowStockMedicines().",
+      "reason": "The frontend calls actor.deleteMedicine(...) but the backend/main.mo diff excerpt is truncated before any deleteMedicine implementation is shown; there is no visible evidence that inventory cleanup on delete is implemented.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/usePharmacyQueries.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added footer attribution text/link (“Built with love using caffeine.ai”) in the main layout.",
+      "reason": "Not requested by any requirement; modifies UI with additional branding/attribution content.",
+      "evidence": [
+        "frontend/src/components/AppLayout.tsx"
+      ]
+    },
+    {
+      "description": "Medicines form/table includes additional fields/columns (Category, Minimum Stock) beyond the requested Medicine Name, Quantity, and Expiry Date.",
+      "reason": "REQ-14 specifies a UI matching the requested fields; the diff shows extra fields/columns that were not requested.",
+      "evidence": [
+        "frontend/src/components/MedicineForm.tsx",
+        "frontend/src/components/MedicinesTable.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.64,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/MedicineForm.tsx",
+    "frontend/src/components/MedicinesTable.tsx",
+    "frontend/src/hooks/usePharmacyQueries.ts",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/MedicinesPage.tsx",
+    "project_state.json"
+  ]
+}

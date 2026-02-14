@@ -1,0 +1,134 @@
+{
+  "kind": "build_request",
+  "title": "Add Login page + sidebar navigation, add expired-medicines metric on Dashboard, and update Medicines page to manage quantity and delete medicines",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Add a new /login route and page that presents a clean Tailwind-styled login form with fields: Username, Password, and a Login button; when the user submits the form, redirect them to the Dashboard route (/). All user-facing text must be English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "1) Login Page:\nCreate a clean login page using Tailwind CSS.\n\nFields:\n- Username\n- Password\n- Login button\n\nAfter login redirect user to Dashboard."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating to /login shows a page with Username + Password inputs and a Login button.",
+        "Submitting the form redirects to / (Dashboard).",
+        "All labels, placeholders, and messages on the login page are in English."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Update the app layout navigation to use a simple sidebar with links at minimum to: Login, Dashboard, and Medicines (keep existing app pages accessible as appropriate). Ensure the current route is visually indicated as active.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "4) Navigation:\nCreate simple sidebar with links:"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A persistent sidebar is visible in the main authenticated app layout.",
+        "Sidebar contains links for Login (/login), Dashboard (/), and Medicines (/medicines).",
+        "The active route link is visually distinguished from inactive links.",
+        "Navigation works without full page reloads (client-side routing)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Extend the Dashboard metrics cards to include an 'Expired Medicines' count card, where a medicine is considered expired when its expiry date is earlier than the current time. Keep the existing 'Total Medicines' and 'Low Stock' metrics (already present) and present all metrics in a simple cards layout with clean styling.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "2) Dashboard:\nCreate dashboard page showing:\n\n- Total Medicines\n- Low Stock Medicines\n- Expired Medicines\n\nUse simple cards layout."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows a card labeled 'Expired Medicines' with a numeric count.",
+        "Expired count correctly reflects medicines with expiryDate < now (based on the stored timestamp).",
+        "The metrics are displayed as cards in a responsive grid layout."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Update the Medicines Management UI to match the requested form fields and actions: Medicine Name (text), Quantity (number), Expiry Date (date), with buttons labeled 'Save Medicine' and 'Delete Medicine', and display medicines in a table. The Save flow must create/update medicine data and ensure inventory quantity reflects the entered Quantity.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "3) Medicines Page:\nCreate Medicines Management page.\n\nAdd form with:\n\n- Medicine Name (text)\n- Quantity (number)\n- Expiry Date (date)\n\nAdd buttons:\n\n- Save Medicine\n- Delete Medicine\n\nDisplay medicines in table."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Medicines page includes a form with inputs for Medicine Name, Quantity, and Expiry Date.",
+        "Form includes a primary action button labeled 'Save Medicine'.",
+        "The page provides a 'Delete Medicine' action for an existing medicine (e.g., per-row delete in the table or a selected-medicine delete).",
+        "Medicines are listed in a table with, at minimum, Medicine Name and Expiry Date visible; quantity is displayed either in the same table or via a clearly associated column/value derived from inventory.",
+        "Saving a medicine results in the inventory quantity reflecting the entered Quantity (verified by visiting the Inventory page or by showing quantity next to the medicine).",
+        "All user-facing text related to these actions is in English."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add backend support required by the updated Medicines Management UI: (1) provide an API that allows the frontend to create a medicine and obtain its new medicine id in the response, and (2) provide an API to delete a medicine by id. Deleting a medicine must also remove/clean up related inventory state for that medicine so it no longer appears in inventory and low-stock calculations.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Add buttons:\n\n- Save Medicine\n- Delete Medicine"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a method to create a medicine that returns the created medicine id.",
+        "Backend exposes a method to delete a medicine by id.",
+        "After deleting a medicine, it no longer appears in getAllMedicines(), and any associated inventory record is removed so it no longer appears in getInventory() and does not affect getLowStockMedicines().",
+        "All new backend methods follow the existing single-actor pattern in backend/main.mo."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Wire the updated Medicines 'Save Medicine' behavior to the backend such that saving with a Quantity sets stock accordingly using the existing inventory/transaction model: the resulting inventory quantity for that medicine matches the entered Quantity after the save completes (including React Query cache invalidation so Dashboard/Inventory update).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "- Quantity (number)\n...\n- Save Medicine"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After saving a medicine with Quantity X, subsequent inventory fetch shows Quantity == X for that medicine.",
+        "Dashboard low-stock and expired calculations refresh automatically after a save (no manual reload required).",
+        "Errors from backend operations are surfaced in the UI with clear English messages."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single-actor Motoko architecture with all logic in backend/main.mo; only add/adjust migration.mo if state shape changes require it.",
+    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything in frontend/src/components/ui; compose around them instead.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing secure username/password authentication on the backend (Internet Identity remains the only supported real authentication mechanism).",
+    "Adding external databases or third-party auth providers.",
+    "Building real-time updates (e.g., websockets/push)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

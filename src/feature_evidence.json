@@ -1,0 +1,109 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-new-login-route-and-page-that-presents-a-clean-tailwind-styled-login-form-with-fields-username-password-and-a-login-button-when-the-user-submits-the-form-redirect-them-to-the-dashboard-route-all-user-facing-text-must-be-english",
+      "featureTitle": "Add a new /login route and page that presents a clean Tailwind-styled login form with fields: Username, Password, and a Login button; when the user submits the form, redirect them to the Dashboard route (/). All user-facing text must be English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/pages/LoginPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-app-layout-navigation-to-use-a-simple-sidebar-with-links-at-minimum-to-login-dashboard-and-medicines-keep-existing-app-pages-accessible-as-appropriate-ensure-the-current-route-is-visually-indicated-as-active",
+      "featureTitle": "Update the app layout navigation to use a simple sidebar with links at minimum to: Login, Dashboard, and Medicines (keep existing app pages accessible as appropriate). Ensure the current route is visually indicated as active.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-extend-the-dashboard-metrics-cards-to-include-an-expired-medicines-count-card-where-a-medicine-is-considered-expired-when-its-expiry-date-is-earlier-than-the-current-time-keep-the-existing-total-medicines-and-low-stock-metrics-already-present-and-present-all-metrics-in-a-simple-cards-layout-with-clean-styling",
+      "featureTitle": "Extend the Dashboard metrics cards to include an 'Expired Medicines' count card, where a medicine is considered expired when its expiry date is earlier than the current time. Keep the existing 'Total Medicines' and 'Low Stock' metrics (already present) and present all metrics in a simple cards layout with clean styling.",
+      "files": [
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-medicines-management-ui-to-match-the-requested-form-fields-and-actions-medicine-name-text-quantity-number-expiry-date-date-with-buttons-labeled-save-medicine-and-delete-medicine-and-display-medicines-in-a-table-the-save-flow-must-create-update-medicine-data-and-ensure-inventory-quantity-reflects-the-entered-quantity",
+      "featureTitle": "Update the Medicines Management UI to match the requested form fields and actions: Medicine Name (text), Quantity (number), Expiry Date (date), with buttons labeled 'Save Medicine' and 'Delete Medicine', and display medicines in a table. The Save flow must create/update medicine data and ensure inventory quantity reflects the entered Quantity.",
+      "files": [
+        "frontend/src/components/MedicineForm.tsx",
+        "frontend/src/components/MedicinesTable.tsx",
+        "frontend/src/hooks/usePharmacyQueries.ts",
+        "frontend/src/pages/MedicinesPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-wire-the-updated-medicines-save-medicine-behavior-to-the-backend-such-that-saving-with-a-quantity-sets-stock-accordingly-using-the-existing-inventory-transaction-model-the-resulting-inventory-quantity-for-that-medicine-matches-the-entered-quantity-after-the-save-completes-including-react-query-cache-invalidation-so-dashboard-inventory-update",
+      "featureTitle": "Wire the updated Medicines 'Save Medicine' behavior to the backend such that saving with a Quantity sets stock accordingly using the existing inventory/transaction model: the resulting inventory quantity for that medicine matches the entered Quantity after the save completes (including React Query cache invalidation so Dashboard/Inventory update).",
+      "files": [
+        "frontend/src/components/MedicineForm.tsx",
+        "frontend/src/components/MedicinesTable.tsx",
+        "frontend/src/hooks/usePharmacyQueries.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

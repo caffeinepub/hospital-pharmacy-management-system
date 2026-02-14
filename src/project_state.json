@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Expand the Hospital Pharmacy Management System prototype to include a Tailwind-based Login page with redirect to Dashboard, a card-based Dashboard showing total/low-stock/expired medicine counts, and a Medicines Management page that directly manages medicine Quantity and supports save/delete actions, plus simple sidebar navigation.",
+  "architectural_notes": [
+    "Project name: Hospital Pharmacy Management System",
+    "Scope: simple prototype focusing on medicines, inventory, and transactions with a basic dashboard",
+    "Add authentication-lite flow: login form gates access and redirects to Dashboard after login (no detailed auth requirements specified yet).",
+    "UI styling requirement: use Tailwind CSS with clean, modern cards on Dashboard and a simple sidebar navigation."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-the-frontend-app-navigation-and-pages-dashboard-medicines-inventory-transactions-provide-a-simple-layout-with-a-top-header-and-or-sidebar-navigation-to-switch-between-pages",
+      "title": "Create the frontend app navigation and pages:\n- Dashboard\n- Medicines\n- Inventory\n- Transactions\nProvide a simple layout with a top header and/or sidebar navigation to switch between pages.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-dashboard-page-display-total-number-of-medicines-a-list-or-table-of-low-stock-medicines-where-inventory-quantity-is-less-than-or-equal-to-medicines-minimum-stock-or-where-inventory-is-missing-treat-as-0-for-low-stock-detection-include-basic-empty-state-messaging-when-there-are-no-medicines",
+      "title": "Dashboard page: display\n- Total number of medicines\n- A list (or table) of low-stock medicines where Inventory.Quantity is less than or equal to Medicines.Minimum_Stock (or where inventory is missing, treat as 0 for low-stock detection)\nInclude basic empty state messaging when there are no medicines.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-medicines-page-implement-form-to-add-a-new-medicine-with-fields-medicine-name-category-expiry-date-minimum-stock-table-list-view-to-display-existing-medicines-validate-required-inputs-client-side-medicine-name-must-be-non-empty-expiry-date-must-be-provided-minimum-stock-must-be-a-non-negative-number",
+      "title": "Medicines page: implement\n- Form to add a new medicine with fields: Medicine_Name, Category, Expiry_Date, Minimum_Stock\n- Table/list view to display existing medicines\nValidate required inputs client-side: Medicine_Name must be non-empty; Expiry_Date must be provided; Minimum_Stock must be a non-negative number.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-inventory-page-display-a-table-of-inventory-quantities-with-at-least-medicine-name-quantity-also-show-a-visual-status-for-low-stock-e-g-low-vs-normal-based-on-comparing-quantity-to-minimum-stock",
+      "title": "Inventory page: display a table of inventory quantities with at least:\n- Medicine_Name\n- Quantity\nAlso show a visual status for low stock (e.g., 'Low' vs 'Normal') based on comparing Quantity to Minimum_Stock.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-transactions-page-implement-form-to-add-a-transaction-medicine-name-select-from-medicines-type-in-out-quantity-date-transaction-history-table-showing-recent-transactions-on-successful-creation-the-inventory-view-and-dashboard-low-stock-calculations-reflect-the-updated-quantity",
+      "title": "Transactions page: implement\n- Form to add a transaction: Medicine_Name (select from Medicines), Type (IN/OUT), Quantity, Date\n- Transaction history table showing recent transactions\nOn successful creation, the inventory view and dashboard low-stock calculations reflect the updated quantity.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-users-implement-a-minimal-users-management-view-can-be-a-simple-page-or-a-section-to-add-and-list-users-with-fields-name-and-role-admin-pharmacist-no-login-is-required-for-this-simplified-version",
+      "title": "Users: implement a minimal Users management view (can be a simple page or a section) to add and list users with fields Name and Role (Admin/Pharmacist). No login is required for this simplified version.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-apply-a-coherent-modern-visual-theme-across-the-app-colors-typography-spacing-table-and-form-styling-suitable-for-a-hospital-pharmacy-context-clean-clinical-high-contrast-avoid-blue-purple-as-primary-brand-colors-unless-required-use-an-alternative-palette-consistently",
+      "title": "Choose and apply a coherent, modern visual theme across the app (colors, typography, spacing, table and form styling) suitable for a hospital pharmacy context (clean, clinical, high-contrast). Avoid blue/purple as primary brand colors unless required; use an alternative palette consistently.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-login-route-and-page-that-presents-a-clean-tailwind-styled-login-form-with-fields-username-password-and-a-login-button-when-the-user-submits-the-form-redirect-them-to-the-dashboard-route-all-user-facing-text-must-be-english",
+      "title": "Add a new /login route and page that presents a clean Tailwind-styled login form with fields: Username, Password, and a Login button; when the user submits the form, redirect them to the Dashboard route (/). All user-facing text must be English.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-app-layout-navigation-to-use-a-simple-sidebar-with-links-at-minimum-to-login-dashboard-and-medicines-keep-existing-app-pages-accessible-as-appropriate-ensure-the-current-route-is-visually-indicated-as-active",
+      "title": "Update the app layout navigation to use a simple sidebar with links at minimum to: Login, Dashboard, and Medicines (keep existing app pages accessible as appropriate). Ensure the current route is visually indicated as active.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-dashboard-metrics-cards-to-include-an-expired-medicines-count-card-where-a-medicine-is-considered-expired-when-its-expiry-date-is-earlier-than-the-current-time-keep-the-existing-total-medicines-and-low-stock-metrics-already-present-and-present-all-metrics-in-a-simple-cards-layout-with-clean-styling",
+      "title": "Extend the Dashboard metrics cards to include an 'Expired Medicines' count card, where a medicine is considered expired when its expiry date is earlier than the current time. Keep the existing 'Total Medicines' and 'Low Stock' metrics (already present) and present all metrics in a simple cards layout with clean styling.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-medicines-management-ui-to-match-the-requested-form-fields-and-actions-medicine-name-text-quantity-number-expiry-date-date-with-buttons-labeled-save-medicine-and-delete-medicine-and-display-medicines-in-a-table-the-save-flow-must-create-update-medicine-data-and-ensure-inventory-quantity-reflects-the-entered-quantity",
+      "title": "Update the Medicines Management UI to match the requested form fields and actions: Medicine Name (text), Quantity (number), Expiry Date (date), with buttons labeled 'Save Medicine' and 'Delete Medicine', and display medicines in a table. The Save flow must create/update medicine data and ensure inventory quantity reflects the entered Quantity.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-the-updated-medicines-save-medicine-behavior-to-the-backend-such-that-saving-with-a-quantity-sets-stock-accordingly-using-the-existing-inventory-transaction-model-the-resulting-inventory-quantity-for-that-medicine-matches-the-entered-quantity-after-the-save-completes-including-react-query-cache-invalidation-so-dashboard-inventory-update",
+      "title": "Wire the updated Medicines 'Save Medicine' behavior to the backend such that saving with a Quantity sets stock accordingly using the existing inventory/transaction model: the resulting inventory quantity for that medicine matches the entered Quantity after the save completes (including React Query cache invalidation so Dashboard/Inventory update).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create core database schema: Medicines, Inventory, Transactions, Users (with specified fields and relations)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement inventory update business rule: Transactions IN increases inventory quantity, OUT decreases quantity",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Build Dashboard page showing total medicines count and low-stock medicines list/count",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Build Medicines page to add and view medicines",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Build Inventory page to view medicine quantities",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Build Transactions page to add IN/OUT transactions and view transaction history",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add simple user roles (Admin, Pharmacist) in Users table and basic access expectations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement backend data models and CRUD APIs for the four entities: Medicines, Inventory, Transactions, and Users, matching the requested fields and relations:\n- Medicines: Medicine_Name (text), Category (text), Expiry_Date (date), Minimum_Stock (number)\n- Inventory: Medicine_Name (relation to Medicines), Quantity (number)\n- Transactions: Medicine_Name (relation), Type (enum: IN | OUT), Quantity (number), Date (date)\n- Users: Name (text), Role (enum: Admin | Pharmacist)\nStore and return dates in a consistent, serializable format (e.g., ISO string or epoch) across all APIs.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement the inventory update business rule on transaction creation:\n- When a new Transaction is created with Type = IN, increase the related Inventory.Quantity by Transaction.Quantity.\n- When Type = OUT, decrease Inventory.Quantity by Transaction.Quantity.\nIf an Inventory record does not exist yet for the referenced medicine, create it automatically with Quantity initialized appropriately (IN starts at added quantity; OUT must be rejected).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add backend validation rules for transactions and quantities:\n- Reject any Transaction with Quantity < 0.\n- Reject OUT transactions when Transaction.Quantity is greater than current Inventory.Quantity (cannot dispense more than available).\n- Reject Transactions that reference a non-existent Medicine_Name.\nReturn clear error messages suitable for displaying in the UI.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add Login page (Tailwind UI) with Username/Password fields and Login button; on successful login redirect to Dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Update/extend Dashboard to show card layout metrics: Total Medicines, Low Stock Medicines count, Expired Medicines count (and optionally recent added medicines as previously requested)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add Medicines Management page with form fields Medicine Name, Quantity, Expiry Date; support Save Medicine and Delete Medicine actions; display medicines in a table",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Add simple sidebar navigation with links to Login/Dashboard/Medicines (and other pages as applicable)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Add backend support required by the updated Medicines Management UI: (1) provide an API that allows the frontend to create a medicine and obtain its new medicine id in the response, and (2) provide an API to delete a medicine by id. Deleting a medicine must also remove/clean up related inventory state for that medicine so it no longer appears in inventory and low-stock calculations.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Hospital Pharmacy Management System",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

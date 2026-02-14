@@ -1,0 +1,136 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Login route, sidebar navigation, dashboard expired metric, and medicines quantity/delete UI wiring",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Add a /login route with a Tailwind-styled Username/Password form that redirects to / on submit (English text only).",
+      "acceptanceCriteria": [
+        "Navigating to /login shows a page with Username + Password inputs and a Login button.",
+        "Submitting the form redirects to / (Dashboard).",
+        "All labels, placeholders, and messages on the login page are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Create a clean login page with Username and Password fields and a Login button; on submit, perform client-side navigation to '/'. Use Tailwind styling and shadcn-ui form primitives (e.g., Button/Input/Label) for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the new '/login' route and wire it to the new LoginPage so navigation occurs via client-side routing."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Ensure the layout does not block rendering the new /login page; if the sidebar layout is intended only for the main app, conditionally render it appropriately while keeping the /login route reachable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Replace header navigation with a simple persistent sidebar linking to Login, Dashboard, and Medicines, with an active-route indicator.",
+      "acceptanceCriteria": [
+        "A persistent sidebar is visible in the main authenticated app layout.",
+        "Sidebar contains links for Login (/login), Dashboard (/), and Medicines (/medicines).",
+        "The active route link is visually distinguished from inactive links.",
+        "Navigation works without full page reloads (client-side routing)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Refactor the layout from a top header nav to a left sidebar layout. Add nav links for /login, /, and /medicines (and keep existing pages like /inventory and /transactions accessible as appropriate). Visually distinguish the active route using the current router location. Use Tailwind styling and shadcn-ui primitives where helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Confirm routing continues to render pages within AppLayout and that sidebar navigation uses TanStack Router <Link> for client-side transitions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add an 'Expired Medicines' metric card on the Dashboard based on expiryDate < now, keeping existing metrics in a responsive card grid.",
+      "acceptanceCriteria": [
+        "Dashboard shows a card labeled 'Expired Medicines' with a numeric count.",
+        "Expired count correctly reflects medicines with expiryDate < now (based on the stored timestamp).",
+        "The metrics are displayed as cards in a responsive grid layout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Compute expired medicines count by comparing each medicine.expiryDate (nanoseconds bigint) to current time converted to nanoseconds, and render a new metric card labeled 'Expired Medicines' alongside existing cards using the existing card grid styling. Use shadcn-ui Card components for the metric layout; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Update Medicines UI to manage Medicine Name, Quantity, and Expiry Date with 'Save Medicine' and 'Delete Medicine' actions and a medicines table showing quantity.",
+      "acceptanceCriteria": [
+        "Medicines page includes a form with inputs for Medicine Name, Quantity, and Expiry Date.",
+        "Form includes a primary action button labeled 'Save Medicine'.",
+        "The page provides a 'Delete Medicine' action for an existing medicine (e.g., per-row delete in the table or a selected-medicine delete).",
+        "Medicines are listed in a table with, at minimum, Medicine Name and Expiry Date visible; quantity is displayed either in the same table or via a clearly associated column/value derived from inventory.",
+        "Saving a medicine results in the inventory quantity reflecting the entered Quantity (verified by visiting the Inventory page or by showing quantity next to the medicine).",
+        "All user-facing text related to these actions is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MedicinesPage.tsx",
+          "operation": "modify",
+          "description": "Update the Medicines page copy and wiring to reflect management (not just add-only): load medicines plus inventory for quantity display, manage selected medicine state for edit/delete flows, and pass required props into the form and table components."
+        },
+        {
+          "path": "frontend/src/components/MedicineForm.tsx",
+          "operation": "modify",
+          "description": "Replace the current Add New Medicine form with the requested fields: Medicine Name (text), Quantity (number), Expiry Date (date). Change the primary button label to 'Save Medicine'. Support create vs update based on whether a medicine is selected, and surface errors with clear English messages. Use shadcn-ui Input/Label/Button/Alert components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/MedicinesTable.tsx",
+          "operation": "modify",
+          "description": "Extend the medicines table to display Quantity (joined from inventory) and provide a 'Delete Medicine' action for existing medicines (e.g., per-row). Optionally add a row action to select a medicine for editing in the form. Use shadcn-ui Table/Button components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePharmacyQueries.ts",
+          "operation": "modify",
+          "description": "Add/adjust React Query mutations needed by the updated Medicines UI: a save (create/update) mutation that includes target Quantity behavior and a delete mutation. Ensure appropriate query invalidation for medicines/inventory/low-stock so the UI updates automatically. Keep errors propagating so UI can show clear English messages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Wire 'Save Medicine' to backend so saving with Quantity sets stock accordingly and React Query invalidation refreshes Dashboard/Inventory; show clear English errors.",
+      "acceptanceCriteria": [
+        "After saving a medicine with Quantity X, subsequent inventory fetch shows Quantity == X for that medicine.",
+        "Dashboard low-stock and expired calculations refresh automatically after a save (no manual reload required).",
+        "Errors from backend operations are surfaced in the UI with clear English messages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePharmacyQueries.ts",
+          "operation": "modify",
+          "description": "Implement the save mutation to call backend create/update medicine capabilities including the target Quantity value, and invalidate/refetch medicines, inventory, and low-stock queries on success so Dashboard and Inventory update without reload."
+        },
+        {
+          "path": "frontend/src/components/MedicineForm.tsx",
+          "operation": "modify",
+          "description": "Wire the form submit to the new save mutation (including Quantity), display pending state, and surface backend errors in an English alert/message. Use shadcn-ui Alert/Button patterns; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the dashboard metrics derive from query data (medicines/low-stock/inventory) so invalidation after saves automatically refreshes low-stock and expired counts."
+        },
+        {
+          "path": "frontend/src/components/MedicinesTable.tsx",
+          "operation": "modify",
+          "description": "Wire delete action to the delete mutation and ensure on success the table updates via React Query invalidation so Dashboard/Inventory reflect the deletion. Use shadcn-ui Button variants for destructive actions; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

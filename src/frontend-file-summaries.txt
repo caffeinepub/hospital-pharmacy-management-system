@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup for Login, Dashboard, Medicines, Inventory, and Transactions pages wrapped in AppLayout.",
+  "frontend/src/components/AppLayout.tsx": "Persistent layout component with left sidebar navigation for Login, Dashboard, Medicines, Inventory, and Transactions, plus footer with caffeine.ai attribution.",
+  "frontend/src/pages/DashboardPage.tsx": "Dashboard page displaying total medicines, low stock alerts, expired medicines count, and low stock table with real-time data from backend.",
+  "frontend/src/pages/MedicinesPage.tsx": "Medicines management page with form to add/edit medicines (including quantity field) and table displaying all medicines with edit/delete actions.",
+  "frontend/src/pages/InventoryPage.tsx": "Inventory page showing current stock levels for all medicines with Low/Normal status indicators based on minimum stock thresholds, with proper loading state handling.",
+  "frontend/src/pages/TransactionsPage.tsx": "Transactions page with form to record IN/OUT stock movements and history table showing recent transactions.",
+  "frontend/src/components/MedicineForm.tsx": "Form component for creating and updating medicines with fields for name, category, quantity, expiry date, and minimum stock, with \"Save Medicine\" button and cancel option when editing.",
+  "frontend/src/components/MedicinesTable.tsx": "Table component displaying all medicines with name, category, quantity (from inventory), expiry date, minimum stock, and action buttons for edit and delete.",
+  "frontend/src/components/InventoryTable.tsx": "Table component showing inventory quantities joined with medicine data and Low/Normal status badges.",
+  "frontend/src/components/TransactionForm.tsx": "Form component for recording transactions with medicine selection, type (IN/OUT), quantity, and date validation.",
+  "frontend/src/components/TransactionsTable.tsx": "Table component displaying transaction history with date, medicine name, type badges, and quantities sorted by most recent.",
+  "frontend/src/components/LowStockTable.tsx": "Specialized table component for displaying medicines below minimum stock levels with current vs minimum quantities.",
+  "frontend/src/components/UsersSection.tsx": "Informational component displaying authentication and authorization details using Internet Identity system.",
+  "frontend/src/components/LoadingState.tsx": "Reusable loading skeleton component using shadcn/ui Skeleton for consistent loading states across pages.",
+  "frontend/src/components/EmptyState.tsx": "Reusable empty state component displaying informational alerts when lists have no data.",
+  "frontend/src/hooks/usePharmacyQueries.ts": "React Query hooks for all backend operations including create, update, and delete medicines with proper cache invalidation and bigint/date conversions.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using teal/cyan clinical theme (hue 170) for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family, clinical color palette, and custom shadow utilities for clean medical interface.",
+  "frontend/src/pages/LoginPage.tsx": "Clean login page with username and password fields that redirects to dashboard on form submission using client-side navigation."
+}
